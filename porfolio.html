@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juvairia Jawwad | Software Engineering & Creative Arts Portfolio</title>
+    <!-- Load Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Use Inter font family -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            /* Deep dark background */
+            background-color: #0c101a; 
+            color: #e5e7eb; /* Light gray text */
+            cursor: none; /* Hide default cursor */
+        }
+        
+        /* Custom noise overlay for texture (mimics high-end digital studios) */
+        .noise-overlay::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* Subtle diagonal line pattern (Grid/Noise) */
+            background: repeating-linear-gradient(45deg, rgba(46, 73, 105, 0.05), rgba(46, 73, 105, 0.05) 1px, transparent 1px, transparent 20px);
+            pointer-events: none;
+            z-index: -10;
+            opacity: 0.15;
+        }
+
+        /* Custom CURSOR Styles - UPDATED for Violet Glow */
+        #custom-cursor {
+            position: fixed;
+            width: 25px;
+            height: 25px;
+            /* Deep Violet/Purple (Violet-500) with subtle opacity for the base glow */
+            background: rgba(139, 92, 246, 0.3); 
+            border-radius: 50%;
+            pointer-events: none; /* Crucial to allow clicking elements underneath */
+            transform: translate(-50%, -50%); /* Center the cursor */
+            transition: width 0.3s ease, height 0.3s ease, opacity 0.3s ease;
+            filter: blur(10px); /* Increased blur for a softer, 'sweet' glow effect */
+            z-index: 9999;
+        }
+
+        #custom-cursor.active {
+            width: 45px; /* Slightly larger on hover */
+            height: 45px;
+            opacity: 0.2;
+            filter: blur(12px); /* Enhanced blur on hover */
+            /* Darker violet border for definition */
+            border: 2px solid rgba(139, 92, 246, 0.8);
+            background: rgba(139, 92, 246, 0.05); /* Very light, subtle fill on interaction */
+        }
+
+        /* Custom hover effect for interactive blocks */
+        .card-hover {
+            transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.4s ease;
+            background-color: rgba(22, 33, 50, 0.6);
+            border: 1px solid rgba(46, 73, 105, 0.3);
+            cursor: none; /* Hide default cursor on interactive elements */
+        }
+        .card-hover:hover {
+            transform: translateY(-8px);
+            background-color: rgba(22, 33, 50, 0.8);
+            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.5), 
+                        0 18px 36px -18px rgba(0, 0, 0, 0.5),
+                        /* Shadow updated to violet tone */
+                        0 0 0 1px rgba(139, 92, 246, 0.2);
+        }
+        
+        /* Style the main title for maximum impact and depth - UPDATED shadow */
+        .hero-title {
+            animation: fadeIn 1.5s ease-out;
+            text-shadow: 0 0 20px rgba(139, 92, 246, 0.9); /* Stronger violet glow */
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Style for interactive badges/buttons */
+        .skill-badge, a {
+             cursor: none; /* Hide default cursor on interactive elements */
+        }
+
+        .skill-badge {
+            transition: all 0.2s ease-out;
+            border: 2px solid transparent;
+        }
+        .skill-badge:hover {
+            transform: scale(1.05);
+            /* Border updated to violet tone */
+            border-color: #8b5cf6;
+            box-shadow: 0 0 10px rgba(139, 92, 246, 0.6);
+        }
+    </style>
+</head>
+<body class="min-h-screen antialiased noise-overlay">
+
+    <!-- Custom Cursor Element (NEW) -->
+    <div id="custom-cursor"></div>
+
+    <!-- Fixed Contact/Social Strip (Right Side) -->
+    <aside class="fixed right-0 top-1/2 transform -translate-y-1/2 p-4 z-20 hidden md:block">
+        <div class="space-y-6 flex flex-col items-center">
+            <a href="tel:03228652606" class="interactive-element text-violet-400 hover:text-violet-200 transition duration-300 transform hover:scale-110" title="Call Contact">
+                <!-- Phone Icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 3.08 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+            </a>
+            <a href="#" class="interactive-element text-violet-400 hover:text-violet-200 transition duration-300 transform hover:scale-110" title="GitHub Placeholder">
+                <!-- GitHub Icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 3c0 0-1.01-.39-3.4-.27 0 0-2.02.73-4.52.73C10.51 3.46 8.49 2.73 8.49 2.73A5.07 5.07 0 0 0 8 3c-.09 1.4.06 2.45.94 2.61a3.37 3.37 0 0 0-.94 2.61V21"></path></svg>
+            </a>
+            <a href="#" class="interactive-element text-violet-400 hover:text-violet-200 transition duration-300 transform hover:scale-110" title="Behance Placeholder (for Design)">
+                <!-- Target/Design Icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+            </a>
+            <div class="h-16 w-px bg-violet-500/50"></div>
+            <span class="text-xs tracking-widest uppercase rotate-90 whitespace-nowrap">Contact</span>
+        </div>
+    </aside>
+
+    <!-- Main Content Container -->
+    <div class="relative max-w-6xl mx-auto px-4 py-12 md:py-24">
+
+        <!-- Header/Hero Section -->
+        <header class="text-center mb-16 md:mb-24 space-y-4">
+            <p class="text-lg uppercase tracking-widest text-violet-400/80 mb-2 animate-pulse">BS Software Engineering Student</p>
+            <h1 class="hero-title text-6xl md:text-9xl font-extrabold text-white tracking-tighter leading-none">
+                Juvairia <span class="text-violet-500">Jawwad</span>
+            </h1>
+            <p class="text-xl md:text-3xl font-light pt-6 text-gray-400">
+                Blending **Code** with **Creative Design**
+            </p>
+            <!-- Minimalist divider line -->
+            <div class="w-12 h-1 bg-violet-500 mx-auto mt-8 rounded-full"></div>
+        </header>
+
+        <!-- Professional Summary Card -->
+        <section id="summary" class="mb-20">
+            <div class="card-hover p-8 md:p-12 rounded-2xl shadow-2xl backdrop-blur-md interactive-element">
+                <h2 class="text-4xl font-extrabold mb-4 text-white uppercase tracking-wider border-b border-violet-500/20 pb-2 inline-block">Summary</h2>
+                <p class="text-gray-300 text-xl leading-relaxed mt-4">
+                    A motivated **BS Software Engineering student** actively acquiring skills in **HTML, CSS, and Tailwind** for robust **web design**. My focus is on synthesizing technical expertise with a strong foundation in **digital editing** and **creative arts**. I am eager to transition from the learning phase to contributing meaningfully to projects that demand both functional code and elegant visual solutions.
+                </p>
+            </div>
+        </section>
+
+        <!-- Education & Skills Block (Structured Layout) -->
+        <div class="grid md:grid-cols-3 gap-8 mb-20">
+            
+            <!-- Education Column (1/3 width) -->
+            <section id="education" class="md:col-span-1">
+                <div class="card-hover h-full p-8 rounded-2xl shadow-xl backdrop-blur-md interactive-element">
+                    <h2 class="text-2xl font-bold mb-6 text-violet-400 border-b border-gray-700 pb-2">
+                        Education
+                    </h2>
+                    <div class="space-y-4">
+                        <h3 class="text-xl font-semibold text-white">BS Software Engineering</h3>
+                        <p class="text-gray-400">Government College University Faisalabad (GCUF)</p>
+                        <p class="text-sm text-violet-300 bg-violet-800/50 inline-block px-3 py-1 rounded-full">In Progress</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Experience & Achievements Column (2/3 width) -->
+            <section id="experience" class="md:col-span-2">
+                <div class="card-hover h-full p-8 rounded-2xl shadow-xl backdrop-blur-md interactive-element">
+                    <h2 class="text-2xl font-bold mb-6 text-violet-400 border-b border-gray-700 pb-2">
+                        Experience & Achievements
+                    </h2>
+                    <div class="space-y-4 text-gray-300">
+                        <p class="text-lg">
+                            **Experience:** Currently focused on academic rigor and foundational skill development. Actively seeking opportunities to transition skills into real-world projects.
+                        </p>
+                        <p class="text-lg">
+                            **Achievements:** Building core competencies in front-end development and design tooling.
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Skills Section -->
+        <section id="skills" class="mb-20">
+            <h2 class="text-3xl font-bold mb-8 text-center text-white uppercase tracking-wider">Technical & Creative Toolkit</h2>
+            <div class="bg-gray-800/80 p-8 rounded-2xl shadow-2xl backdrop-blur-sm border border-gray-700/50">
+                <div class="flex flex-wrap justify-center gap-4">
+                    <!-- Dynamic Skill Badges with Enhanced Hover Effect (Updated colors to Violet) -->
+                    <span class="skill-badge bg-violet-700/50 text-violet-100 hover:bg-violet-600 interactive-element">HTML</span>
+                    <span class="skill-badge bg-violet-700/50 text-violet-100 hover:bg-violet-600 interactive-element">CSS</span>
+                    <span class="skill-badge bg-violet-700/50 text-violet-100 hover:bg-violet-600 interactive-element">Tailwind CSS (Learning)</span>
+                    <span class="skill-badge bg-pink-700/50 text-pink-100 hover:bg-pink-600 interactive-element">Editing (Digital)</span>
+                    <span class="skill-badge bg-pink-700/50 text-pink-100 hover:bg-pink-600 interactive-element">Designing (UI/UX Focus)</span>
+                    <span class="skill-badge bg-pink-700/50 text-pink-100 hover:bg-pink-600 interactive-element">Art & Sketching</span>
+                    <span class="skill-badge bg-gray-700/50 text-gray-100 hover:bg-gray-600 interactive-element">Software Engineering Principles</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interests/Portfolio Focus -->
+        <section id="interests">
+            <h2 class="text-3xl font-bold mb-8 text-center text-white uppercase tracking-wider">Portfolio Focus Areas</h2>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Interest Card 1: Web Development -->
+                <div class="card-hover p-6 rounded-xl border-violet-700/50 backdrop-blur-md interactive-element">
+                    <h3 class="text-xl font-semibold mb-2 text-violet-300">Web Development</h3>
+                    <p class="text-gray-400 text-sm">Focus on modern, responsive, component-based front-end architecture, aiming for pixel-perfect translation of design concepts into functional code.</p>
+                </div>
+                
+                <!-- Interest Card 2: Creative Design -->
+                <div class="card-hover p-6 rounded-xl border-violet-700/50 backdrop-blur-md interactive-element">
+                    <h3 class="text-xl font-semibold mb-2 text-violet-300">Creative Design</h3>
+                    <p class="text-gray-400 text-sm">Applying robust principles of visual hierarchy, aesthetics, and user interaction to craft engaging and intuitive digital experiences.</p>
+                </div>
+
+                <!-- Interest Card 3: Sketching and Art -->
+                <div class="card-hover p-6 rounded-xl border-violet-700/50 backdrop-blur-md interactive-element">
+                    <h3 class="text-xl font-semibold mb-2 text-violet-300">Visual Arts Foundation</h3>
+                    <p class="text-gray-400 text-sm">Leveraging an artistic background (sketching and digital art) to strengthen compositional skills and unique visual problem-solving in design projects.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-center py-8 text-gray-500 text-sm border-t border-gray-700/50 mt-20">
+        <p>Juvairia Jawwad | BS Software Engineering</p>
+        <p>&copy; 2025. All Rights Reserved. Designed for maximum impact with Tailwind CSS.</p>
+    </footer>
+
+    <!-- Script to handle custom cursor movement and interaction -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cursor = document.getElementById('custom-cursor');
+            const interactiveElements = document.querySelectorAll('a, .card-hover, .skill-badge');
+
+            // 1. Initialize skill badge classes
+            document.querySelectorAll('.skill-badge').forEach(badge => {
+                badge.classList.add('inline-block', 'px-4', 'py-1.5', 'rounded-full', 'font-medium', 'cursor-pointer', 'shadow-lg', 'tracking-wide');
+            });
+
+            // 2. Custom Cursor Movement (Kept the smooth easing)
+            let currentX = 0;
+            let currentY = 0;
+            let targetX = 0;
+            let targetY = 0;
+            const ease = 0.15; // Smoothness factor
+
+            function updateCursor() {
+                // Smoothly interpolate current position towards target position
+                currentX += (targetX - currentX) * ease;
+                currentY += (targetY - currentY) * ease;
+                
+                // Apply the smoothed position using translate3d for performance
+                cursor.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
+
+                requestAnimationFrame(updateCursor);
+            }
+
+            document.addEventListener('mousemove', (e) => {
+                targetX = e.clientX;
+                targetY = e.clientY;
+            });
+            
+            // Start the cursor animation loop
+            updateCursor(); 
+
+            // 3. Custom Cursor Interaction (Hover Effects)
+            interactiveElements.forEach(element => {
+                element.addEventListener('mouseenter', () => {
+                    cursor.classList.add('active');
+                });
+                element.addEventListener('mouseleave', () => {
+                    // Slight delay to handle fast movements between elements
+                    setTimeout(() => {
+                        // Check if the cursor has left all interactive elements before removing the active state
+                        let isHovering = false;
+                        interactiveElements.forEach(el => {
+                            if (el.matches(':hover')) {
+                                isHovering = true;
+                            }
+                        });
+                        if (!isHovering) {
+                            cursor.classList.remove('active');
+                        }
+                    }, 50); // Small delay
+                });
+            });
+        });
+    </script>
+</body>
+</html>
